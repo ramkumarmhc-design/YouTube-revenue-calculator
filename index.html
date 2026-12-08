@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouTube Earnings Calculator: Any Channel, Any Currency | Tubeworth</title>
+<meta name="description" content="Paste a YouTube channel link to estimate monthly and yearly earnings from long videos, Shorts and extras, in 17 currencies, using real RPM data by niche and country.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#14213d;--mute:#5b667a;--line:#d5dbe5;--red:#d92b27;--teal:#0e7c7b;--amber:#b86e00;--c1:#d92b27;--c2:#14213d;--c3:#0e7c7b;--c4:#7a4fd1;--c5:#d08a00;--c6:#4a8f3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141f;--panel:#172033;--ink:#eaeef6;--mute:#9aa6bb;--line:#2b3750;--red:#ff5a55;--teal:#3cc4c2;--amber:#f0a73a;--c1:#ff5a55;--c2:#8fa6d6;--c3:#3cc4c2;--c4:#a78bf0;--c5:#f0b43a;--c6:#7fcf72;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141f;--panel:#172033;--ink:#eaeef6;--mute:#9aa6bb;--line:#2b3750;--red:#ff5a55;--teal:#3cc4c2;--amber:#f0a73a;--c1:#ff5a55;--c2:#8fa6d6;--c3:#3cc4c2;--c4:#a78bf0;--c5:#f0b43a;--c6:#7fcf72;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:8px 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+fieldset{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:14px 16px 6px}
+legend{font-weight:800;padding:0 6px;font-size:1.05rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:3px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer;margin-bottom:10px}
+button:disabled{opacity:.6}
+.look{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px 14px;align-items:end}
+@media(max-width:760px){.look{grid-template-columns:1fr 1fr}.look label:first-child{grid-column:1/-1}}
+.res{position:sticky;top:12px}
+@media(max-width:860px){.res{position:static}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.big{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;line-height:1.05;color:var(--red);margin:2px 0;overflow-wrap:anywhere}
+.words{color:var(--mute);font-size:.9rem;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.two b{font-size:1.15rem;display:block;overflow-wrap:anywhere}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--line);margin:10px 0}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:600;padding-left:10px}
+td small{display:block;color:var(--mute);font-weight:400}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.note,.demo{padding:10px 12px;border-left:4px solid var(--amber);background:var(--bg);border-radius:4px;font-size:.9rem;margin-bottom:14px}
+.demo{display:none;margin:0 0 4px}
+.tips{display:grid;gap:10px;margin-top:6px}
+.tip{border-left:4px solid var(--teal);padding:8px 12px;background:var(--bg);border-radius:4px}
+.tip.bad{border-color:var(--red)}
+.tip b{display:block}
+.tip span{color:var(--mute);font-size:.9rem}
+.tip em{font-style:normal;color:var(--teal);font-weight:600;font-size:.88rem;display:block;margin-top:2px}
+h2{font-size:1.15rem;margin:0 0 4px}
+.adslot{border:2px dashed var(--line);border-radius:10px;text-align:center;color:var(--mute);padding:26px 10px;font-size:.88rem;margin-bottom:14px}
+.foot{color:var(--mute);font-size:.82rem;margin-top:16px}
+:root{--accent:#4f46e5;--shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px rgba(20,33,61,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#8b93ff;--shadow:none}}
+:root[data-theme="dark"]{--accent:#8b93ff;--shadow:none}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:0 16px}
+.nav-in{max-width:1120px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;display:flex;align-items:center;gap:8px}.logo i{width:26px;height:26px;border-radius:8px;background:var(--accent);display:inline-block}
+.nav a{color:var(--mute);text-decoration:none;margin-left:18px;font-size:.92rem}.nav a:hover{color:var(--ink)}
+.hero{padding:30px 0 14px;text-align:center}.hero .sub{margin:0 auto 14px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chips span{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;font-size:.84rem;color:var(--mute)}
+.card,fieldset{box-shadow:var(--shadow);border-radius:14px}
+.big{color:var(--accent)}button{background:var(--accent)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline-color:var(--accent)}
+.seg{display:inline-flex;background:var(--bg);border-radius:9px;padding:3px;margin-bottom:8px}.seg button{margin:0;padding:6px 14px;background:transparent;color:var(--mute);border-radius:7px}.seg button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.tip{border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s,transform .2s}.card:hover{transform:translateY(-2px)}}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--accent);margin-top:8px;height:22px}
+.rb{position:relative;height:8px;background:var(--line);border-radius:4px;margin:10px 0 4px}.rb i{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.35;border-radius:4px}.rb b{position:absolute;top:-3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
+#nt{margin-top:16px}#nt td:nth-child(2){color:var(--mute);font-weight:400}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-in"><span class="logo"><i></i>Tubeworth</span><span><a href="#calculator">Calculator</a><a href="#rates">Real rates</a></span></div></div>
+<div class="wrap">
+<div class="hero"><h1>See what any YouTube channel earns, in any currency</h1>
+<p class="sub">Pick a niche and audience, add your views, and see what a channel could earn from long videos, Shorts and extras. Amounts show as numbers and in words.</p><div class="chips"><span>17 currencies</span><span>Real niche and country data</span><span>Free to use</span></div></div><div id="calculator"></div>
+<fieldset><legend>Channel and currency</legend>
+<div class="look">
+<label>Channel link, @handle or name<input id="ch" placeholder="https://www.youtube.com/@channelname"></label>
+<label>Currency<select id="cur"></select></label>
+<label>1 US dollar =<input id="rate" type="number" min="0" step="any"></label>
+<button id="fetchBtn" type="button">Fetch channel</button>
+</div>
+<div class="demo" id="demo"></div>
+<p class="words" style="margin:6px 0 10px">Exchange rates are approximate and you can edit them. Money fields use the currency you choose.</p>
+</fieldset>
+<div class="grid">
+<div>
+<fieldset><legend>Channel</legend><div class="row">
+<label>Niche<select id="niche"></select><span class="words" id="ninfo"></span><div class="rb" title="Middle half of channels, scale $0 to $20"><i id="rbr"></i><b id="rbm"></b></div></label>
+<label>Where most viewers live<select id="aud"></select></label>
+<label>Subscribers<input id="subs" type="number" min="0" value="12000"></label>
+<label>Long-form views per month<input id="lv" type="number" min="0" value="150000"></label>
+<label>Long videos uploaded per month<input id="lu" type="number" min="0" value="4"></label>
+<label>Average video length (minutes)<input id="len" type="number" min="0" value="9"></label>
+<label>Average view duration (% watched)<input id="ret" type="number" min="0" max="100" value="38"></label>
+<label>Thumbnail click-through rate (%)<input id="ctr" type="number" min="0" step="0.1" value="4.5"></label>
+</div></fieldset>
+<fieldset><legend>Rates and Shorts</legend><div class="row">
+<label>Long-form RPM (per 1,000 views)<input id="rpm" type="number" min="0" step="any"></label>
+<label>Shorts views per month<input id="sv" type="number" min="0" value="400000"></label>
+<label>Shorts RPM (per 1,000 views)<input id="srpm" type="number" min="0" step="any"></label>
+<label>Shorts uploaded per month<input id="su" type="number" min="0" value="12"></label>
+</div></fieldset>
+<fieldset><legend>Extras</legend><div class="row">
+<label>Paid members<input id="mem" type="number" min="0" value="0"></label>
+<label>Membership price per month<input id="price" type="number" min="0" step="any"></label>
+<label>Super Chat, Thanks and Stickers (gross per month)<input id="sc" type="number" min="0" value="0"></label>
+<label>Sponsored videos per month<input id="sp" type="number" min="0" value="0"></label>
+<label>Average rate per sponsorship<input id="sprate" type="number" min="0" step="any"></label>
+<label>Affiliate sales driven per month<input id="aff" type="number" min="0" value="0"></label>
+<label>Affiliate commission (%)<input id="comm" type="number" min="0" value="5"></label>
+<label>Tax set aside (%)<input id="tax" type="number" min="0" max="60" value="0"></label>
+</div>
+<label style="display:flex;gap:8px;align-items:center"><input id="force" type="checkbox" style="width:auto;margin:0"> Treat the channel as already monetised</label>
+</fieldset>
+</div>
+<div class="res" aria-live="polite">
+<div class="card"><div class="seg"><button type="button" id="pd">Daily</button><button type="button" id="pm" class="on">Monthly</button><button type="button" id="py">Yearly</button></div><p class="words" id="mLbl">Estimated monthly earnings</p><p class="big" id="mTot"></p><p class="words" id="mWords"></p><p class="words" id="rng" style="margin-top:6px"></p>
+<div class="two"><div><span class="words">Per year</span><b id="yTot"></b><span class="words" id="yWords"></span></div><div><span class="words">Per month after tax set aside</span><b id="nTot"></b><span class="words" id="nWords"></span></div></div></div>
+<div id="gate"></div>
+<div class="card"><h2>Where the money comes from</h2><div class="bar" id="bar"></div><table id="tbl"></table></div>
+<div class="adslot">Advertisement</div>
+<div class="card"><h2>Drawbacks in this channel</h2><div class="tips" id="bad"></div></div>
+<div class="card"><h2>What can improve</h2><div class="tips" id="good"></div><p class="words" id="upl" style="margin-top:12px"></p></div>
+</div></div>
+<div class="card" id="rates" style="margin-top:20px"><h2>Real-world rates behind the estimates</h2><div class="row" style="margin-top:10px"><div><b>Shorts earnings per 1,000 views</b><table><tr><td>United States</td><td>$0.328</td></tr><tr><td>Switzerland</td><td>$0.205</td></tr><tr><td>France</td><td>$0.102</td></tr><tr><td>Turkey</td><td>$0.024</td></tr><tr><td>Philippines</td><td>$0.023</td></tr><tr><td>India</td><td>$0.008</td></tr></table></div><div><b>Long-form ad price per 1,000 ad views (CPM)</b><table><tr><td>United States</td><td>$14.67</td></tr><tr><td>Australia</td><td>$13.30</td></tr><tr><td>Switzerland</td><td>$12.98</td></tr><tr><td>India</td><td>$0.74</td></tr><tr><td>Pakistan and Bangladesh</td><td>$0.53</td></tr></table></div></div><div id="nt"></div><p class="words" style="margin-top:10px">Niche medians match AIR Media-Tech’s published 2026 study of 300 monetised channels (May 2025 to May 2026), and the country figures come from its data on thousands of channels. Other guides report a global Shorts average of $0.03 to $0.07 and about ₹50 to ₹200 per 1,000 long-form views in India, so published numbers differ. Treat every rate as a range. CPM is what advertisers pay, and creators receive less after YouTube’s share.</p></div>
+<p class="foot">Exchange rates by <a href="https://www.exchangerate-api.com">Exchange Rate API</a>. Niche rates come from AIR Media-Tech data on 300 monetised channels (long-form, May 2025 to May 2026, US dollars), where the typical range covers the middle half of channels. Niches marked with a star had fewer than 10 channels, so treat them as a guide. The range figures are read from a chart and are approximate. Audience multipliers are my approximation, tuned to the country figures above, and Shorts rates follow published ranges that differ between sources. All results are estimates, not promises.</p>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},N=function(i){return Math.max(0,parseFloat($(i).value)||0)};
+var CUR={USD:[1,'Dollars'],INR:[90,'Rupees',1],EUR:[0.86,'Euros'],GBP:[0.75,'Pounds'],AED:[3.67,'Dirhams'],AUD:[1.5,'Australian Dollars'],CAD:[1.38,'Canadian Dollars'],SGD:[1.3,'Singapore Dollars'],JPY:[155,'Yen'],BRL:[5.4,'Reais'],MXN:[18.5,'Mexican Pesos'],IDR:[16500,'Rupiah'],PHP:[58,'Philippine Pesos'],PKR:[280,'Pakistani Rupees',1],BDT:[122,'Taka',1],NGN:[1500,'Naira'],ZAR:[18,'Rand']};
+var NI=[['Education & Science',10.22,2.31,19.5,0,1],['Transport',5.69,3.17,9.81,1,1],['Lifestyle',2.98,1.77,5.24,0,1],['News & Politics',2.6,1.79,3.62,1,1],['Entertainment',2.43,1.2,5,0],['Crafting & Handmade',2.39,1.3,3.8,0],['Gadgets & Tech',2.33,1,3.9,0],['Music',2.28,1.5,4.2,0],['Food & Cooking',2.25,1.5,3.1,1],['Gaming',2.05,0.7,3.62,0,1],['Business & Finance',2.01,1.2,5.2,1],['Health & Sport',1.23,0.9,1.8,0],['Kids & Teens',0.33,0.1,1.1,0]];
+var AU=[['Mostly India, South Asia or Africa',0.3],['Mixed, many emerging markets',0.6],['Global mix',1],['Mostly US, UK, Canada or Australia',2.5]];
+var cur='USD',rate=1,MI=['price','sc','sprate','aff'];
+function opt(id,arr,f){arr.forEach(function(x,i){var o=document.createElement('option');o.value=f?x:i;o.textContent=f?x:x[0];$(id).appendChild(o)})}
+opt('niche',NI);opt('aud',AU);opt('cur',Object.keys(CUR),1);
+function R(n){return new Intl.NumberFormat(CUR[cur][2]?'en-IN':'en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(Math.round(n))}
+var ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function b100(n){return n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'')}
+function b1000(n){var h=Math.floor(n/100),r=n%100;return (h?ones[h]+' Hundred'+(r?' ':''):'')+(r?b100(r):'')}
+function W(n){n=Math.round(n);var nm=CUR[cur][1],p=[];if(!n)return 'Zero '+nm;
+var u=CUR[cur][2]?[[1e7,'Crore',b1000],[1e5,'Lakh',b100],[1e3,'Thousand',b100]]:[[1e12,'Trillion',b1000],[1e9,'Billion',b1000],[1e6,'Million',b1000],[1e3,'Thousand',b1000]];
+u.forEach(function(x){var q=Math.floor(n/x[0]);if(q){p.push(x[2](q)+' '+x[1]);n-=q*x[0]}});if(n)p.push(b1000(n));return p.join(' ')+' '+nm+' Only'}
+function fx(v){return v>=100?Math.round(v):+v.toFixed(2)}
+var per='m';
+function anim(el,to){var from=parseFloat(el.dataset.v)||0;el.dataset.v=to;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(to-from)<1){el.textContent=R(to);return}var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=R(from+(to-from)*e);if(k<1&&parseFloat(el.dataset.v)===to)requestAnimationFrame(s)})(t0)}
+function autoRpm(){var n=NI[$('niche').value],a=AU[$('aud').value][1];$('rpm').value=fx(n[1]*a*rate);$('srpm').value=fx([0.01,0.02,0.05,0.12][$('aud').value]*rate);
+$('ninfo').textContent='Typical $'+n[2]+' to $'+n[3]+' per 1,000 views, median $'+n[1]+(n[4]?'. Small sample, use as a guide.':'.');$('rbr').style.left=Math.min(100,n[2]/20*100)+'%';$('rbr').style.width=(Math.min(20,n[3])-n[2])/20*100+'%';$('rbm').style.left=Math.min(100,n[1]/20*100)+'%'}
+function setRate(r){var f=r/rate;MI.forEach(function(i){$(i).value=fx(N(i)*f)});rate=r;$('rate').value=r;autoRpm()}
+$('cur').onchange=function(){cur=this.value;setRate(CUR[cur][0]);go()};
+$('rate').onchange=function(){var r=parseFloat(this.value);if(r>0)setRate(r);go()};
+$('niche').onchange=$('aud').onchange=function(){autoRpm();go()};
+function go(){
+['subs','lv','sv'].forEach(function(i){if($(i).pos)$(i).pos()});
+var subs=N('subs'),lv=N('lv'),sv=N('sv'),len=N('len'),ret=N('ret'),ctr=N('ctr'),lu=N('lu'),rpm=N('rpm'),nn=NI[$('niche').value],ai=+$('aud').value,af=AU[ai][1];
+var wh=lv*len*(ret/100)/60*12,okSubs=subs>=1000,okWatch=wh>=4000||sv*3>=1e7,ypp=(okSubs&&okWatch)||$('force').checked,fan=subs>=500||$('force').checked;
+var lf=len>=8?1:0.7,lr=lv/1000*rpm*lf,sr=sv/1000*N('srpm');
+var mem=fan?N('mem')*N('price')*0.7:0,sc=fan?N('sc')*0.7:0,spn=N('sp')*N('sprate'),afl=N('aff')*N('comm')/100;
+var adL=ypp?lr:0,adS=ypp?sr:0,tot=adL+adS+mem+sc+spn+afl,yr=tot*12,net=tot*(1-N('tax')/100);
+var sh=per==='y'?yr:per==='d'?tot/30:tot;anim($('mTot'),sh);$('mWords').textContent=W(sh);$('mLbl').textContent=per==='y'?'Estimated yearly earnings':per==='d'?'Estimated daily earnings':'Estimated monthly earnings';$('yTot').textContent=R(yr);$('yWords').textContent=W(yr);$('nTot').textContent=R(net);$('nWords').textContent=W(net);
+$('rng').textContent=adL>0?'Typical spread for this niche: '+R(tot+adL*(nn[2]/nn[1]-1))+' to '+R(tot+adL*(nn[3]/nn[1]-1))+' a month':'';
+var g='';
+if(!ypp){var miss=[];if(!okSubs)miss.push('you need '+(1000-subs).toLocaleString('en-US')+' more subscribers');if(!okWatch)miss.push('about '+Math.max(0,4000-Math.round(wh)).toLocaleString('en-US')+' more yearly watch hours (or 10 million Shorts views in 90 days)');
+g='<div class="note"><b>Ad income is not switched on yet.</b> To join the Partner Programme, '+miss.join(' and ')+'. Once approved, ads could add about '+R(lr+sr)+' a month.</div>'}
+else if(!okSubs||!okWatch)g='<div class="note">Showing income as if the channel is monetised.</div>';
+$('gate').innerHTML=g;
+var rows=[['Long-form ads',adL,'--c1',ypp?'':'Not live yet'],['Shorts ads',adS,'--c2',ypp?'':'Not live yet'],['Memberships (after YouTube’s 30%)',mem,'--c3',fan?'':'Needs 500 subscribers'],['Super Chat and Thanks (after 30%)',sc,'--c4',''],['Sponsorships',spn,'--c5',''],['Affiliate commission',afl,'--c6','']];
+$('bar').innerHTML=rows.map(function(r){return '<i style="width:'+(tot?r[1]/tot*100:0)+'%;background:var('+r[2]+')"></i>'}).join('');
+$('tbl').innerHTML=rows.map(function(r){return '<tr><td><span class="dot" style="background:var('+r[2]+')"></span>'+r[0]+'<small>'+W(r[1])+(r[3]?' · '+r[3]:'')+'</small></td><td>'+R(r[1])+'</td></tr>'}).join('');
+var bad=[],good=[],up=0,ads=adL+adS,sShare=sv/(sv+lv||1);
+function B(t,d){bad.push([t,d])}function G(t,d,u){good.push([t,d,u]);up+=u>0?u:0}
+if(sShare>.6&&sr<lr*.2)B('Most views come from Shorts, but they pay very little','Shorts are '+Math.round(sShare*100)+'% of your views and earn far less per view than long videos. They grow reach, not income.');
+if(tot>0&&ads/tot>.85)B('Almost all income depends on ads','Ads make up '+Math.round(ads/tot*100)+'% of earnings. One policy change or a views drop hits hard.');
+if(nn[1]<1.5)B('Low-paying niche','The median for '+nn[0]+' is about $'+nn[1]+' per 1,000 views, well below the all-niche median of $2.30.');
+if(af<1)B('Audience is in lower-paying regions','Viewers from the US, UK, Canada and Australia pay several times more per 1,000 views than viewers in many emerging markets.');
+if(len<8)B('Videos are under 8 minutes','Mid-roll ads cannot run, which cuts long-form ad income by roughly 30%.');
+if(lu<4)B('Slow upload schedule','Fewer than 4 long videos a month makes views and watch time harder to hold steady.');
+if(ret<40)B('Viewers leave early','Average view duration is '+ret+'%. Low retention lowers recommendations and mid-roll earnings.');
+if(ctr<4)B('Thumbnails and titles are not pulling clicks','A click-through rate of '+ctr+'% is below the 4 to 6% range most channels aim for.');
+if(!mem&&!N('sc')&&!spn&&!afl)B('No income besides ads','Memberships, sponsorships and affiliate links are all at zero.');
+if(!bad.length)B('No big weak spots found','Keep checking retention and click-through rate every month.');
+if(len<8)G('Make long videos 8 minutes or more','This unlocks mid-roll ads.',lr/0.7-lr);
+if(ai<3)G('Reach viewers in higher-paying regions','Add English subtitles or dubbing and pick topics that travel. Moving up one audience tier raises the rate per view.',(lr+sr)*(AU[ai+1][1]/af-1));
+if(nn[3]>nn[1]*1.4)G('Aim for the top of your niche','The top quarter of '+nn[0]+' channels earn up to about $'+nn[3]+' per 1,000 views against a median of $'+nn[1]+'. Topics with buying intent pay most.',lr*(nn[3]/nn[1]-1)*0.25);
+if(!mem&&subs>=500)G('Launch channel memberships','If 0.5% of subscribers join at '+R(N('price'))+' a month, you earn this after YouTube’s share.',subs*.005*N('price')*0.7);
+else if(mem&&subs&&mem/subs<.003)G('Convert more fans into members','Only '+(mem/subs*100).toFixed(2)+'% of subscribers are members. Offer badges, early access and members-only posts.',(subs*.005-mem)*N('price')*0.7);
+if(!spn&&lv>20000)G('Sell one sponsored integration a month','Rough rate of $200 per 100,000 views on an average video. Pitch brands that match your niche.',lv/Math.max(lu,1)/1000*2*rate);
+if(!afl)G('Add affiliate links','Link the gear or tools you already show and put them first in the description.',lr*.08);
+if(ret<50)G('Lift average view duration to 50%','Stronger hooks in the first 30 seconds and tighter editing. Rough estimate.',lr*.12);
+if(ctr<5)G('Test new thumbnails','Try two thumbnail styles on your best videos. Rough estimate.',lr*.08);
+G('Plan for seasonal swings','Across 300 channels the median RPM peaked at $2.35 in November and fell to $1.56 in January, about a third lower. Save during the strong months.',0);
+if(!good.length)G('Keep scaling what works','Your basics look healthy. Double down on your best-performing topic.',0);
+$('bad').innerHTML=bad.map(function(x){return '<div class="tip bad"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+$('good').innerHTML=good.map(function(x){return '<div class="tip"><b>'+x[0]+'</b><span>'+x[1]+'</span>'+(x[2]>0?'<em>About +'+R(x[2])+' a month · '+W(x[2])+'</em>':'')+'</div>'}).join('');
+$('upl').textContent=up>0?'If you apply these, you could add roughly '+R(up)+' a month ('+W(up)+'). The gains overlap, so treat this as an upper estimate.':''}
+function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function rd(h,k){return (Math.imul(h^(k*977),2654435761)>>>0)%1000/1000}
+function sv_(id,v){$(id).value=v}
+$('fetchBtn').onclick=async function(){var v=$('ch').value.trim(),m=$('demo'),b=this;m.style.display='block';
+if(!v){m.textContent='Paste a channel link, @handle or name first.';return}
+b.disabled=true;m.textContent='Fetching channel\u2026';
+try{var r=await fetch('/api/channel?q='+encodeURIComponent(v)),d=await r.json();if(!r.ok)throw new Error(d.error||'Lookup failed');
+var ni=NI.findIndex(function(n){return n[0]===d.niche});sv_('niche',ni<0?4:ni);sv_('aud',d.audTier);sv_('subs',d.subs);sv_('lv',d.longViews);sv_('sv',d.shortsViews);
+sv_('lu',Math.round(d.longPerMonth));sv_('su',Math.round(d.shortsPerMonth));sv_('len',d.avgLenMin);autoRpm();
+m.innerHTML='<b>'+d.title.replace(/[<>&]/g,'')+'</b>: '+inr_(d.totalViews)+' total views, '+inr_(d.videoCount)+' videos'+(d.subsHidden?', subscribers hidden':'')+'. Monthly views are estimated from the '+d.sample+' latest uploads'+(d.usedLifetime?' (no recent uploads, so lifetime average used)':'')+'. Retention, click-through rate, members and sponsorships are private to the owner, so edit them yourself.'}
+catch(e){m.textContent=(e instanceof TypeError||e.name==='SyntaxError')?'The lookup server is not reachable. Channel lookup only works on the deployed site (see README), not when this file is opened directly. You can still fill the numbers in by hand.':e.message}
+b.disabled=false;go()};
+function inr_(n){return new Intl.NumberFormat('en-US').format(n)}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',go)});
+$('pd').onclick=$('pm').onclick=$('py').onclick=function(){per=this.id==='py'?'y':this.id==='pd'?'d':'m';$('pd').className=per==='d'?'on':'';$('pm').className=per==='m'?'on':'';$('py').className=per==='y'?'on':'';go()};
+function sl(id,max){var n=$(id),s=document.createElement('input');s.type='range';s.min=0;s.max=1000;s.setAttribute('aria-label','Slider for '+id);n.parentNode.appendChild(s);
+function pos(){if(document.activeElement!==s)s.value=Math.round(Math.log10(Math.max(1,N(id)))/Math.log10(max)*1000)}
+s.oninput=function(){var v=Math.pow(10,s.value/1000*Math.log10(max)),p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));n.value=Math.round(v/p)*p;go()};n.pos=pos;pos()}
+sl('subs',1e8);sl('lv',1e9);sl('sv',1e9);
+$('nt').innerHTML='<b>Long-form RPM by niche, in US dollars per 1,000 views</b><table><tr><td><small>Niche</small></td><td><small>Middle half of channels</small></td><td><small>Median</small></td></tr>'+NI.map(function(n){return '<tr><td>'+n[0]+(n[4]?' *':'')+'</td><td>'+(n[5]?'':'about ')+'$'+n[2]+' to $'+n[3]+'</td><td>$'+n[1]+'</td></tr>'}).join('')+'</table><p class="words" style="margin-top:6px">* Fewer than 10 channels in the sample, so treat as a guide.</p>';
+var rg=((navigator.language||'').split('-')[1]||'').toUpperCase(),RM={IN:'INR',GB:'GBP',AU:'AUD',CA:'CAD',AE:'AED',SG:'SGD',JP:'JPY',BR:'BRL',MX:'MXN',ID:'IDR',PH:'PHP',PK:'PKR',BD:'BDT',NG:'NGN',ZA:'ZAR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR'};
+cur=RM[rg]||'USD';$('cur').value=cur;rate=1;$('niche').value=4;$('aud').value=2;
+$('price').value=3;$('sprate').value=200;$('sc').value=0;$('aff').value=0;setRate(CUR[cur][0]);go();
+fetch('/api/rates').then(function(r){return r.json()}).then(function(d){if(!d.rates)return;Object.keys(CUR).forEach(function(k){if(d.rates[k])CUR[k][0]=d.rates[k]});if(CUR[cur][0]!==rate){setRate(CUR[cur][0]);go()}}).catch(function(){});
+</script>
+</body>
+</html>
